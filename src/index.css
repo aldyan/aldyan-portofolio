@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #F8FAFC;
+    --card-surface: #FFFFFF;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --brand-primary: #2563EB;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #2563EB;
+    color: #FFFFFF;
+  }
+}
+
+/* Blueprint Grid Texture */
+.bg-blueprint-grid {
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
+}
+
+/* Modern Card with Ice-Blue Gradient Floor */
+.modern-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F6FAFF 55%, #E8F2FC 100%);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  box-shadow: 0 10px 30px -5px rgba(37, 99, 235, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+}
+
+.modern-card-white {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+}
+
+/* Royal Cobalt Blue Button */
+.btn-royal {
+  background-color: #2563EB !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-royal:hover {
+  background-color: #1D4ED8 !important;
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4) !important;
+}
+
+.btn-royal:active {
+  transform: translateY(0);
+}
+
+.btn-royal * {
+  color: #FFFFFF !important;
+}
+
+.btn-royal-outline {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  font-weight: 600 !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 9999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-royal-outline:hover {
+  background-color: #F1F5F9 !important;
+  border-color: #94A3B8 !important;
+  transform: translateY(-1px);
+}
+
+/* Segmented Language Switcher */
+.toggle-lang-active {
+  background-color: #2563EB !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25) !important;
+}
+
+.toggle-lang-active * {
+  color: #FFFFFF !important;
+}
+
+.toggle-lang-inactive {
+  background-color: transparent !important;
+  color: #64748B !important;
+  font-weight: 600 !important;
+}
+
+.toggle-lang-inactive:hover {
+  color: #0F172A !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ========================================================
+   BULLETPROOF PRINT-TO-PDF STYLING FOR ATS RESUME
+   Ensures the output PDF is 100% clean, single/multi-page A4
+   without cutoffs, overlays, or layout glitches.
+   ======================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 15mm;
+  }
+
+  /* Hide entire web application chrome & modals */
+  body, html {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  /* Make ONLY the ATS CV document container visible */
+  #ats-cv-printable,
+  #ats-cv-printable * {
+    visibility: visible !important;
+  }
+
+  /* Position the CV naturally at the very top of the printed page */
+  #ats-cv-printable {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  #ats-cv-printable header {
+    border-bottom: 2px solid #000000 !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 16px !important;
+  }
+
+  #ats-cv-printable h1 {
+    font-size: 22pt !important;
+    color: #000000 !important;
+  }
+
+  #ats-cv-printable h2 {
+    font-size: 11pt !important;
+    border-bottom: 1px solid #777777 !important;
+    margin-top: 14px !important;
+    margin-bottom: 8px !important;
+    padding-bottom: 3px !important;
+    color: #000000 !important;
+  }
+
+  #ats-cv-printable section {
+    page-break-inside: avoid;
+    margin-bottom: 16px !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
